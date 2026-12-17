@@ -1,3 +1,10 @@
+#v1.22.4
+======
+17.12.2026
+
+* filtering empty filters still wrong: replace in filter statement generation str_replace by preg_match
+* correction of [0] values for unattributed new entries by empty value in function newEntry
+
 #v1.22.3
 ======
 27.11.2026

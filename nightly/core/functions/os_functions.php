@@ -82,6 +82,7 @@ function newEntry(array $PARAM,$conn) {
 		$table = $_array['table'];
 		$id = array((int)$_array['id_'.$maintable]);
 	}
+    
 	$PARAM = $_array;
 	
 	unset($_stmt_array); $_stmt_array = array();
@@ -160,7 +161,8 @@ function newEntry(array $PARAM,$conn) {
 						?>
 						<div class='ID_<?php echo($_tmp_table); ?>' ondragover="allowDrop(event)" ondrop="dropOnDetails(event,this)" ondragstart="drag(event)" ondragenter="dragenter(event)" ondragleave="dragleave(event)" ondragend="dragend(event)">
 							<?php
-							if ( $key == 'id_'.$maintable ) { ?>
+                            //empty values (for no attribution) are erroneously encoded as [0]; this has to be corrected:
+							if ( $key == 'id_'.$maintable AND ( count($id) > 1 OR $id[0] != 0 ) ) { ?>
 									<label class="unlimitedWidth" oncontextmenu="return transportAttribution(this)"><i class="fas fa-<?php echo($icon[$_tmp_table]); ?>"></i> <?php html_echo(sizeof($id)); ?> Einträge (Änderung muss noch gespeichert werden)</label>
 									<input type="text" hidden value="<?php html_echo(json_encode($id)); ?>" name="<?php echo($key); ?>" class="inputid" />								
 							<?php } else {
